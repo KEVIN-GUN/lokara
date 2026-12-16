@@ -110,9 +110,3 @@ lokara/
 ├── .gitignore                 # Daftar file/folder yang diabaikan Git
 └── README.md                  # Dokumentasi proyek
 ```
-
----
-
-## Latar Belakang Pengembangan
-
-Lokara merupakan hasil *redesign* menyeluruh dan *rebranding* dari konsep aplikasi bantuan pariwisata (*JalanSantai*), yang dikembangkan ulang berdasarkan hasil validasi 30 pengguna lintas peran (wisatawan, pemandu lokal, dan biro travel). Fokus pembenahan mencakup penyatuan sistem desain, keterbacaan tipografi, navigasi berlabel yang jelas, alur *Check-In* yang transparan, privasi komunikasi dalam aplikasi, serta kesiapan tampilan dwibahasa (*ID/EN*) untuk pasar domestik maupun mancanegara.
