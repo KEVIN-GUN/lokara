@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-lokara-a">
+  <title id="title-lokara-a">Lokara logo concept A — Wayfinder L</title>
+  <g id="symbol">
+    <!-- Bold geometric L frame (width 56, uniform r=28 caps and outer corner, r=28 inner elbow) -->
+    <path fill="#1F1B16" d="M 24 52 A 28 28 0 0 1 80 52 V 148 A 28 28 0 0 0 108 176 H 204 A 28 28 0 0 1 204 232 H 60 A 36 36 0 0 1 24 196 Z"/>
+    <!-- 4-point compass wayfinder star aligned flush to top-right bounding box (x:116..232, y:24..140), with true circular negative-space hole -->
+    <path fill="#1F1B16" fill-rule="evenodd" d="M 174 24 C 174 62 194 82 232 82 C 194 82 174 102 174 140 C 174 102 154 82 116 82 C 154 82 174 62 174 24 Z M 174 68 A 14 14 0 1 0 174.01 68 Z"/>
+  </g>
+</svg>

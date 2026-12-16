@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-lokara-b">
+  <title id="title-lokara-b">Lokara logo concept B — Shared Horizon</title>
+  <g id="symbol">
+    <!-- Outer warm archipelago arch / journey loop with true negative-space route split -->
+    <path fill="#1F1B16" fill-rule="evenodd" d="M 128 24 C 70.6 24 24 70.6 24 128 C 24 176.2 56.8 216.8 101.4 228.6 A 22 22 0 0 0 128 207.2 V 176 C 97.1 176 72 154.5 72 128 C 72 97.1 97.1 72 128 72 C 154.5 72 176.7 90.4 182.5 115.1 A 24 24 0 0 0 229.8 105.4 C 219.4 58.8 177.8 24 128 24 Z"/>
+    <!-- Companion lower-right horizon wave interlocking toward the focal destination -->
+    <path fill="#1F1B16" d="M 212 138 A 20 20 0 0 0 192 158 C 192 176.8 176.8 192 158 192 H 152 A 20 20 0 0 0 152 232 H 158 C 198.9 232 232 198.9 232 158 A 20 20 0 0 0 212 138 Z"/>
+    <!-- Focal destination sun / waypoint dot centered at (128, 128) -->
+    <circle cx="128" cy="128" r="24" fill="#1F1B16"/>
+  </g>
+</svg>

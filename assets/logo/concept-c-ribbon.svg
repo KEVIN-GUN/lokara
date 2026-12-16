@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title-lokara-c">
+  <title id="title-lokara-c">Lokara logo concept C — Folded Trail L</title>
+  <g id="symbol">
+    <!-- Continuous geometric folded path forming an L-monogram + mountain peak crest on exact 45-degree angles -->
+    <path fill="#1F1B16" d="M 32 48 A 16 16 0 0 1 48 32 H 80 A 16 16 0 0 1 96 48 V 160 H 136 L 184 112 A 16 16 0 0 1 206.6 112 L 224 129.4 A 16 16 0 0 1 224 152 L 152 224 H 48 A 16 16 0 0 1 32 208 Z"/>
+    <!-- Upper-right compass marker bar at exact 45 degrees -->
+    <path fill="#1F1B16" d="M 136 32 H 208 A 16 16 0 0 1 224 48 V 72 A 16 16 0 0 1 208 88 H 136 A 16 16 0 0 1 120 72 V 48 A 16 16 0 0 1 136 32 Z"/>
+  </g>
+</svg>
