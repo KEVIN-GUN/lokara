@@ -3590,10 +3590,15 @@ a {
 
 @media (min-width: 900px) {
   .auth-gate {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
   .auth-visual {
-    min-height: 100vh;
+    height: 100%;
+    min-height: 0;
     padding: 40px 44px;
   }
   .auth-visual-title {
@@ -3604,9 +3609,15 @@ a {
     flex-direction: column;
   }
   .auth-panel-wrap {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    align-items: flex-start;
     padding: 36px 40px;
   }
   .auth-card {
+    margin: auto 0;
     padding: 32px 28px;
   }
 }

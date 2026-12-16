@@ -497,8 +497,8 @@
       }
     ];
 
-    gate.innerHTML = `
-      <aside class="auth-visual" aria-label="${tr("Sorotan Lokara", "Lokara Showcase")}">
+    const visualHtml = `
+      <aside class="auth-visual" data-auth-lang="${state.lang}" aria-label="${tr("Sorotan Lokara", "Lokara Showcase")}">
         <img class="auth-visual-img" src="assets/photos/hero-lokara-v2.jpg" alt="" />
         <div class="auth-visual-scrim"></div>
         <div class="auth-visual-top">
@@ -521,70 +521,78 @@
           </div>
         </div>
       </aside>
-
-      <main class="auth-panel-wrap">
-        <section class="auth-card" aria-labelledby="auth-heading">
-          <div class="auth-card-head">
-            <div>
-              <h2 class="auth-card-title" id="auth-heading">${isReg ? tr("Buat akun Lokara", "Create your Lokara account") : tr("Masuk ke Lokara", "Sign in to Lokara")}</h2>
-              <p class="auth-card-sub">${isReg ? tr("Cukup email & kata sandi tanpa perlu NIK saat mendaftar.", "Email and password only—no government ID required.") : tr("Masuk dengan email Anda atau pilih peran demo di bawah.", "Sign in with email or pick a temporary demo role below.")}</p>
-            </div>
-            <button type="button" class="lang-btn" id="auth-lang-btn" aria-label="${tr("Ganti bahasa", "Switch language")}">${state.lang.toUpperCase()}</button>
-          </div>
-
-          <div class="segmented-tabs" role="tablist" style="margin-bottom:16px;">
-            <button type="button" class="seg-tab ${!isReg ? "active" : ""}" data-auth-mode="login">${tr("Masuk", "Sign in")}</button>
-            <button type="button" class="seg-tab ${isReg ? "active" : ""}" data-auth-mode="register">${tr("Daftar baru", "Register")}</button>
-          </div>
-
-          <form class="form-grid" id="auth-email-form" novalidate>
-            ${isReg ? `
-              <div class="form-grid two-col">
-                <div class="field-group">
-                  <label class="field-label" for="auth-name">${tr("Nama lengkap", "Full name")}</label>
-                  <input id="auth-name" class="text-input" placeholder="${tr("Contoh: Bagas Prakoso", "Example: Bagas Prakoso")}" autocomplete="name" />
-                </div>
-                <div class="field-group">
-                  <label class="field-label" for="auth-city">${tr("Kota domisili", "City")}</label>
-                  <input id="auth-city" class="text-input" placeholder="${tr("Contoh: Jakarta Selatan", "Example: South Jakarta")}" />
-                </div>
-              </div>
-            ` : ""}
-            <div class="field-group">
-              <label class="field-label" for="auth-email">${tr("Alamat email", "Email address")}</label>
-              <input id="auth-email" class="text-input" type="email" value="${isReg ? "" : "bagas.prakoso@lokara.example"}" placeholder="nama@email.com" autocomplete="email" />
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="auth-pass">${tr("Kata sandi", "Password")}</label>
-              <input id="auth-pass" class="text-input" type="password" value="${isReg ? "" : "lokara2026"}" placeholder="••••••••" autocomplete="${isReg ? "new-password" : "current-password"}" />
-            </div>
-            <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">
-              ${isReg ? tr("Daftar &amp; masuk sebagai Wisatawan", "Create account &amp; continue") : tr("Masuk dengan Email", "Sign in with Email")}
-            </button>
-            <button type="button" class="btn-google" id="auth-google-btn">
-              <svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88Z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.11A12 12 0 0 0 12 24Z"/>
-                <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.11Z"/>
-                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.11c.95-2.84 3.6-4.95 6.72-4.95Z"/>
-              </svg>
-              <span>${isReg ? tr("Daftar dengan Google", "Sign up with Google") : tr("Masuk dengan Google", "Continue with Google")}</span>
-            </button>
-          </form>
-
-          <div class="auth-divider"><span>${tr("Akses cepat sementara — Masuk sebagai", "Temporary quick access — Sign in as")}</span></div>
-
-          <div class="quick-roles-grid" role="group" aria-label="${tr("Pilih peran masuk cepat", "Quick role login")}">
-            ${quickRoles.map((r) => `
-              <button type="button" class="quick-role-btn" data-quick-login="${r.id}">
-                <span class="quick-role-head">${ico(r.icon, "ico-sm")}<span>${esc(r.title)}</span></span>
-                <span class="quick-role-desc">${esc(r.desc)}</span>
-              </button>
-            `).join("")}
-          </div>
-        </section>
-      </main>
     `;
+
+    const cardHtml = `
+      <section class="auth-card" aria-labelledby="auth-heading">
+        <div class="auth-card-head">
+          <div>
+            <h2 class="auth-card-title" id="auth-heading">${isReg ? tr("Buat akun Lokara", "Create your Lokara account") : tr("Masuk ke Lokara", "Sign in to Lokara")}</h2>
+            <p class="auth-card-sub">${isReg ? tr("Cukup email & kata sandi tanpa perlu NIK saat mendaftar.", "Email and password only—no government ID required.") : tr("Masuk dengan email Anda atau pilih peran demo di bawah.", "Sign in with email or pick a temporary demo role below.")}</p>
+          </div>
+          <button type="button" class="lang-btn" id="auth-lang-btn" aria-label="${tr("Ganti bahasa", "Switch language")}">${state.lang.toUpperCase()}</button>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" style="margin-bottom:16px;">
+          <button type="button" class="seg-tab ${!isReg ? "active" : ""}" data-auth-mode="login">${tr("Masuk", "Sign in")}</button>
+          <button type="button" class="seg-tab ${isReg ? "active" : ""}" data-auth-mode="register">${tr("Daftar baru", "Register")}</button>
+        </div>
+
+        <form class="form-grid" id="auth-email-form" novalidate>
+          ${isReg ? `
+            <div class="form-grid two-col">
+              <div class="field-group">
+                <label class="field-label" for="auth-name">${tr("Nama lengkap", "Full name")}</label>
+                <input id="auth-name" class="text-input" placeholder="${tr("Contoh: Bagas Prakoso", "Example: Bagas Prakoso")}" autocomplete="name" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="auth-city">${tr("Kota domisili", "City")}</label>
+                <input id="auth-city" class="text-input" placeholder="${tr("Contoh: Jakarta Selatan", "Example: South Jakarta")}" />
+              </div>
+            </div>
+          ` : ""}
+          <div class="field-group">
+            <label class="field-label" for="auth-email">${tr("Alamat email", "Email address")}</label>
+            <input id="auth-email" class="text-input" type="email" value="${isReg ? "" : "bagas.prakoso@lokara.example"}" placeholder="nama@email.com" autocomplete="email" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="auth-pass">${tr("Kata sandi", "Password")}</label>
+            <input id="auth-pass" class="text-input" type="password" value="${isReg ? "" : "lokara2026"}" placeholder="••••••••" autocomplete="${isReg ? "new-password" : "current-password"}" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">
+            ${isReg ? tr("Daftar &amp; masuk sebagai Wisatawan", "Create account &amp; continue") : tr("Masuk dengan Email", "Sign in with Email")}
+          </button>
+          <button type="button" class="btn-google" id="auth-google-btn">
+            <svg class="google-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3.01h3.88c2.27-2.09 3.54-5.17 3.54-8.88Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3.01c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.28v3.11A12 12 0 0 0 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.28A12 12 0 0 0 0 12c0 1.94.46 3.77 1.28 5.39l4-3.11Z"/>
+              <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.28 6.61l4 3.11c.95-2.84 3.6-4.95 6.72-4.95Z"/>
+            </svg>
+            <span>${isReg ? tr("Daftar dengan Google", "Sign up with Google") : tr("Masuk dengan Google", "Continue with Google")}</span>
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>${tr("Akses cepat sementara — Masuk sebagai", "Temporary quick access — Sign in as")}</span></div>
+
+        <div class="quick-roles-grid" role="group" aria-label="${tr("Pilih peran masuk cepat", "Quick role login")}">
+          ${quickRoles.map((r) => `
+            <button type="button" class="quick-role-btn" data-quick-login="${r.id}">
+              <span class="quick-role-head">${ico(r.icon, "ico-sm")}<span>${esc(r.title)}</span></span>
+              <span class="quick-role-desc">${esc(r.desc)}</span>
+            </button>
+          `).join("")}
+        </div>
+      </section>
+    `;
+
+    const existingVisual = $(".auth-visual", gate);
+    const existingPanel = $(".auth-panel-wrap", gate);
+    if (existingVisual && existingPanel && existingVisual.getAttribute("data-auth-lang") === state.lang) {
+      existingPanel.innerHTML = cardHtml;
+    } else {
+      gate.innerHTML = `${visualHtml}<main class="auth-panel-wrap">${cardHtml}</main>`;
+    }
 
     $("#auth-lang-btn", gate).addEventListener("click", () => {
       state.lang = state.lang === "id" ? "en" : "id";
