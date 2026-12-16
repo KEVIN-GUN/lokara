@@ -6,6 +6,9 @@
     Ekosistem web <em>multi-role travel marketplace</em> yang menghubungkan wisatawan dengan <strong>Tour Guide Lokal</strong> maupun <strong>Tour &amp; Travel Resmi</strong>—dilengkapi transparansi harga, akuntabilitas itinerary harian lewat fitur <strong>Check-In</strong>, peta aktivitas komunitas, dan ruang pesan terintegrasi.
   </p>
   <p>
+    <strong><a href="https://lokara-travel.vercel.app/">Live Demo — lokara-travel.vercel.app</a></strong>
+  </p>
+  <p>
     <code>HTML5</code> · <code>CSS3</code> · <code>Vanilla JavaScript</code> · <code>Bilingual (ID / EN)</code> · <code>Mobile-First + Desktop</code> · <code>Zero-Build Static App</code>
   </p>
 </div>
@@ -57,7 +60,11 @@ Berbeda dari OTA konvensional yang hanya berfokus pada transaksi tiket, Lokara m
 
 ## Cara Menjalankan
 
-Karena Lokara dibangun sebagai aplikasi web statis (*zero-build*), kamu bisa langsung menjalankannya dengan salah satu cara berikut:
+### Live Demo
+Akses langsung versi online tanpa perlu instalasi: **[https://lokara-travel.vercel.app/](https://lokara-travel.vercel.app/)**
+
+### Menjalankan Secara Lokal
+Karena Lokara dibangun sebagai aplikasi web statis (*zero-build*), kamu juga bisa menjalankannya di komputer sendiri dengan salah satu cara berikut:
 
 ### Opsi 1 — Buka Langsung di Browser
 Clone repository ini lalu buka file `index.html` langsung di browser modern (Chrome, Edge, Safari, Firefox):
